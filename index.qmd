@@ -16,7 +16,7 @@ listing:
 
 # Mingze Gao
 
-[Mingze Gao](https://mingze-gao.com), aka [Adrian](https://adrian-gao.com), is a **Lecturer in Finance** at the Macquarie Business School (MQBS), **Deputy Director** of the [Macquarie University FinTech and Banking Research Centre](https://www.mq.edu.au/research/research-centres-groups-and-facilities/centres/fintech-and-banking), and a visiting scholar at the University of Sydney. With a focus on banking and corporate finance, his work has been published at journals including _Journal of Corporate Finance_, _Journal of Banking & Finance_, among others, and/or presented at leading conferences such as WFA, SFS Cavalcade, EFA (poster), FMA, FIRN, and AFBC. He serves as an ad hoc referee at multiple ABDC-A*/A journals. He is an elected academic staff member of the MQBS Faculty Board.
+[Mingze Gao](https://mingze-gao.com), aka [Adrian](https://adrian-gao.com), is a **Lecturer in Finance** at the Macquarie Business School (MQBS), **Deputy Director** of the [Macquarie University FinTech and Banking Research Centre](https://www.mq.edu.au/research/research-centres-groups-and-facilities/centres/fintech-and-banking), and a visiting scholar at the University of Sydney. With a focus on banking and corporate finance, his work has been published at journals including _Journal of Corporate Finance_, _Journal of Banking & Finance_, among others, and/or presented at leading conferences such as WFA, SFS Cavalcade, EFA (poster), FMA, FIRN, and AFBC. He serves as an ad hoc referee at multiple ABDC-A*/A journals.
 
 ::: {.column-margin}
 <img
@@ -29,9 +29,10 @@ listing:
 
 Some of his open-source works include, for example,
 
+- [frds](https://frds.io), a desktop workspace for empirical research projects.
 - [phds.io](https://phds.io), a literature search engine targeting top finance and econ journals.
+- [Australian bank rates](https://rates.bankrisk.org), home loan and deposit rates of Australian banks.
 - [brms](https://bankrisk.org), a GUI-based bank risk management simulation framework.
-- [frds](https://frds.io), a Python library for financial research.
 - [specurve](https://github.com/mgao6767/specurve), a Stata command for specification curve analysis.
 - [edgar-analyzer](https://github.com/mgao6767/edgar-analyzer), a CLI tool to download SEC filings from EDGAR.
 - [mktstructure](https://github.com/mgao6767/mktstructure) - a CLI tool to download Refinitiv Tick History data and compute some measures.
@@ -50,6 +51,7 @@ Some of his open-source works include, for example,
 
 ## News
 
+- 2026-12-10: [frds 3.0](https://frds.io) is out: a must-have desktop workspace for empirical researchers. [Download it here](https://frds.io/download).
 - 2026-09-14: My paper [The 52-Week High Liquidity Mirage: How Behavioral Convergence Impairs Price Discovery](https://doi.org/10.1016/j.jbankfin.2026.107830) with Joshua Della Vedova, Andrew Grant, Joakim Westerholm and Barbara Bliss has been accepted for publication at the ***Journal of Banking & Finance***.
 - 2026-05-13: My appointment as a **Visiting Fellow in the School of Finance at the University of Sydney** has been extended until the end of 2028.
 - 2026-04-09: My paper [Debt Contracting Relevance of Earnings Downside Risk](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5784962), with Steve Lim and Vassil Mihov has been accepted for presentation at the American Accounting Association Global Connect (formerly Annual Meeting) 2026.
