@@ -1,0 +1,111 @@
+---
+title: "frds: A Workspace for Empirical Research"
+date: 2026-12-20
+categories:
+  - Programming
+lightbox: true
+---
+
+::: {.callout-tip title="A desktop workspace for empirical research projects."}
+frds Lite is free and open source. Give it a try: [frds.io](https://frds.io).
+:::
+
+## It began with a double-click
+
+A co-author sends you a dataset. Its name ends in `.sas7bdat`, and the laptop in front of you has no SAS. Or it is a Stata file of several gigabytes, and all you want is a look at a few rows, to see whether leverage is stored as a ratio or in percent. So you start the statistics package, wait while it loads every row into memory, type `browse`, look for ten seconds, and close it again.
+
+I have done this more times than I can count. It is a small thing, but it stood between me and my data on most working days.
+
+It also matters more than it seems. When looking at data is slow, we look less. We trust the log, the summary table, or our memory of what the file held last month. And a good many mistakes in empirical work are plain to anyone who opens the file and scrolls.
+
+So the first thing I wanted was modest. Double-click a data file and see it at once, whatever its format and however large, with no statistics package on the machine.
+
+That is still the first thing [frds](https://frds.io) does. Stata, SAS, SPSS, R, Parquet, Excel and CSV files open in one grid, with their labels and dates intact. frds reads the rows on the screen instead of the whole file, so the size of the file hardly matters. A 47 GB SAS dataset of 33 million rows opens in 0.03 seconds.
+
+![A CSV file of 30 million rows, open and scrolled most of the way down. The data here is made up.](viewer.webp){fig-alt="frds showing a CSV file of 30,000,000 rows, scrolled to row 18.6 million."}
+
+Beside the rows sit each variable's label, its type, how much of it is missing, and its summary statistics, so I rarely need to type `describe` or `summarize` just to get my bearings.
+
+![A Stata file, with each variable's label and statistics beside it. The data here is made up.](dataset.webp){fig-alt="A Stata dataset open in frds, with a panel listing each variable's label, type, missing values and distinct values."}
+
+## The harder question
+
+A fast viewer answers "what is in this file?" The questions that cost me real time were never about one file. They were about how the files fit together.
+
+"Which script made Table 3?"
+
+Every empirical project is asked this sooner or later, by a co-author, a referee, a journal's data editor, or a student taking over the work. The answer always exists. What it costs to produce is another matter, and the cost grows with the project.
+
+An empirical project starts tidy. Then it grows into hundreds of files: raw data, cleaning scripts, intermediate datasets, regressions, tables and drafts, spread across folders, drives and co-authors. Somewhere there is a `firm_financials.dta` and a `firm_financials_old.dta`. A variable is called `book_leverage` in one file and `lev` in another. A table in the draft is older than the script that is supposed to make it.
+
+None of this is anyone's fault. It is what real research looks like after two years and three rounds of revision.
+
+The hard moment usually comes late. A referee report arrives ten months after submission and asks for one more control variable. You open the folder, and it is like reading someone else's handwriting, except that the someone is you. Which of the three cleaning scripts was the final one? Was the sample in Table 3 built before the merge was fixed, or after? The person who knew all this was you, a year ago.
+
+Or you are the student who has just inherited the folder from someone who graduated, and the deadline came with it.
+
+There is also a worry we rarely say aloud. Somewhere in a paper with our name on it, there may be a number we could no longer reproduce. Nobody was careless. The table was made in March, the script was changed in April, and no one noticed.
+
+Careful researchers keep all this in order with discipline: naming rules, a master script, a README kept up to date. That discipline works, but it is paid for in time, on every project, by everyone on it. And even the most careful of us cannot hold a whole project in mind at once: what a change will reach, which result has quietly gone out of date, where a number in the paper truly comes from.
+
+A computer can. So the viewer grew into a map.
+
+## A map of the whole project
+
+You point frds at a project folder. You do not have to change how you work. It reads the scripts, in Stata, SAS, Python, R, SQL, Julia, notebooks and LaTeX, and works out which files each one reads and which it writes. Then it draws the map, from raw data, through every script and dataset, to the tables and the paper.
+
+![Table 3, the script that makes it, and the two drafts that include it. The small clock on the table means it may be out of date.](lineage.webp){fig-alt="The lineage of table3.tex in frds: 04_regressions.do makes it, and main.tex and main_v1.tex include it."}
+
+Pick Table 3, and frds shows the script that made it and the drafts that include it. Pick a dataset or a single column instead, and it shows what leads there and what follows from it. Before I change a cleaning script, I can see everything that sits downstream of it. The question that used to cost an afternoon now takes a click.
+
+frds reads the code without running it. It follows globals, loops and macros as the scripts would build their paths, but now and then it cannot be sure of one, for instance a path that starts from a folder on a co-author's computer. It then links what it can and marks the link as uncertain.
+
+Because frds knows how the files connect, it can also notice what looks wrong: a table that may be out of date, data that seems to have been saved twice, the same variable under two names, files that nothing uses. I would much rather hear about these from my own computer than from a referee.
+
+![The whole project, with what needs a look: a table older than its script, the same data saved twice, one variable under two names.](health.webp){fig-alt="The Lineage view of a whole project in frds, with a panel listing a table that may be out of date, orphan files, possible duplicates and a variable with two names."}
+
+Two things about how it works matter to me more than any feature. Everything runs on your own computer, and your data is not uploaded anywhere. And frds never writes into your project folders. It only reads.
+
+## The data beside the code
+
+A map is for the days when something has to be found. On most days the work is plainer: reading code and looking at data. I wanted that to be lighter too.
+
+Open a script, and the data appears beside the code. Next to the line that loads a dataset are its rows and columns. Next to the line that creates a variable are its median, its spread and its missing values. frds does not run the script to get these. It reads the datasets the script loads and saves. It is the nearest thing I know to reading a script with the data open in the other hand.
+
+![A Stata do-file with its data in the margin. The variable made on line 6 shows its distribution beside the code. The data here is made up.](margin.webp){fig-alt="A Stata script in frds. Beside the line that generates book_leverage, a card shows the variable's median, quartiles, mean and missing values."}
+
+There is more in the same spirit. One search covers every file name, variable, line of code and PDF in the project. SQL runs over your files where they sit, so you can check a merge key before you write the merge. When the time comes to share, frds drafts the replication package's README for you to copy. The [website](https://frds.io) has a short tour of the rest.
+
+## And then AI arrived
+
+While building all this, I had a doubt. If an AI agent can read a whole project and answer questions about it, does a tool like frds still have a point?
+
+I have come to think it has more of one. Agents now write and rewrite more and more of our code, quickly and mostly well. What took a day can take minutes. But speed changes what can go wrong. A one-line change to a cleaning script can drop a thousand observations without a single error message. When I made such a change myself, slowly, at least I knew I had made it. When an agent finishes a session, I am left with a new question, harder than the one about Table 3. What did it just change? Did my sample lose rows? Which of my results are now out of date?
+
+That is not a question to settle by asking the agent to mark its own work. It needs something that looks at every file, every time, and gives the same answer twice.
+
+![After an agent's session: one script changed, a dataset lost 722 rows, and three outputs are now out of date.](changes.webp){fig-alt="The Changes page in frds after an agent's session: 01_clean_financials.do changed, financials.dta went from 24,060 rows to 23,338, and three outputs are out of date."}
+
+So when Claude Code, Codex or Cursor connects, frds marks the project as it stands. Afterwards it lists what the session changed and what that left out of date: this script, these 722 fewer rows, those three outputs. The agent can ask frds the same questions before it calls its work done.
+
+I find that I can hand over more of the work this way. The paper still carries our names, whoever typed the code.
+
+## Free, and what is not
+
+The name is older than the app. frds started in 2020 as FRDS, Financial Research Data Services, a [Python package](https://frds.io/python) of measures and algorithms that I kept needing in my own work and assumed others needed too. The desktop app carries the same aim from a single measure to the whole project.
+
+I have always enjoyed making small tools and giving them away: [phds.io](https://phds.io) for searching the literature, [specurve](https://github.com/mgao6767/specurve) for specification curves in Stata, and a few others. Much of what I know, I learned from things other people gave away. frds itself stands on the work of many open-source projects, among them Tauri, DuckDB, SQLite and Apache Arrow, and I am grateful to the people behind them. This is my way of giving something back.
+
+So frds Lite is free and open source under the MIT licence, and everything described above is in it. It runs on Windows, macOS and Linux. The source is [on GitHub](https://github.com/mgao6767/frds) for anyone to read, build and improve. A PhD student should not need a grant to look inside their own data.
+
+There is also a paid version, [frds Pro](https://frds.io/pro), which adds a few heavier tools: a check of a dataset for the problems that quietly spoil a regression, a comparison of two drafts or two versions of a dataset, a library of your papers with a one-page brief of each, and queries to WRDS or any PostgreSQL server. If you stop paying, frds goes on as frds Lite and your projects are untouched. If you find Pro worth paying for, it helps me keep working on the rest.
+
+Most people will be well served by Lite, and I am glad if that is you.
+
+## Try it, and tell me what is wrong
+
+frds is the work of one researcher, so it will have rough edges, and there are surely kinds of projects I have not imagined. If you try it and something is confusing, slow or simply wrong, I would like to know. Problems and ideas are welcome as [issues on GitHub](https://github.com/mgao6767/frds/issues), or by email at [info@frds.io](mailto:info@frds.io).
+
+You can download it at [frds.io/download](https://frds.io/download).
+
+If it saves you one afternoon of asking where a number came from, it has done what I hoped. And if all it ever does for you is open a file the moment you double-click it, that is where it started.
